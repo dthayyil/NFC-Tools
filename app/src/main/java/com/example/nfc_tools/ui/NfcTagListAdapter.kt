@@ -8,7 +8,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.nfc_tools.data.NfcTag
 import com.example.nfc_tools.databinding.RecyclerviewItemBinding
 
-class NfcTagListAdapter(private val onItemClicked: (NfcTag) -> Unit) : ListAdapter<NfcTag, NfcTagListAdapter.NfcTagViewHolder>(NfcTagComparator()) {
+class NfcTagListAdapter(
+    private val onItemClicked: (NfcTag) -> Unit,
+    private val onDetailsClicked: (NfcTag) -> Unit
+) : ListAdapter<NfcTag, NfcTagListAdapter.NfcTagViewHolder>(NfcTagComparator()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NfcTagViewHolder {
         val binding = RecyclerviewItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -17,13 +20,12 @@ class NfcTagListAdapter(private val onItemClicked: (NfcTag) -> Unit) : ListAdapt
 
     override fun onBindViewHolder(holder: NfcTagViewHolder, position: Int) {
         val current = getItem(position)
-        holder.itemView.setOnClickListener {
-            onItemClicked(current)
-        }
+        holder.itemView.setOnClickListener { onItemClicked(current) }
+        holder.binding.btnDetails.setOnClickListener { onDetailsClicked(current) }
         holder.bind(current)
     }
 
-    class NfcTagViewHolder(private val binding: RecyclerviewItemBinding) : RecyclerView.ViewHolder(binding.root) {
+    class NfcTagViewHolder(val binding: RecyclerviewItemBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(tag: NfcTag) {
             binding.tagName.text = tag.name
             binding.tagId.text = tag.tagId
@@ -31,10 +33,8 @@ class NfcTagListAdapter(private val onItemClicked: (NfcTag) -> Unit) : ListAdapt
     }
 
     class NfcTagComparator : DiffUtil.ItemCallback<NfcTag>() {
-        override fun areItemsTheSame(oldItem: NfcTag, newItem: NfcTag):
-                Boolean = oldItem.id == newItem.id
+        override fun areItemsTheSame(oldItem: NfcTag, newItem: NfcTag): Boolean = oldItem.id == newItem.id
 
-        override fun areContentsTheSame(oldItem: NfcTag, newItem: NfcTag):
-                Boolean = oldItem == newItem
+        override fun areContentsTheSame(oldItem: NfcTag, newItem: NfcTag): Boolean = oldItem == newItem
     }
 }

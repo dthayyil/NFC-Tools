@@ -5,10 +5,11 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [NfcTag::class], version = 1, exportSchema = false)
+@Database(entities = [NfcTag::class, NfcTagProperties::class], version = 2, exportSchema = false)
 abstract class NfcTagDatabase : RoomDatabase() {
 
     abstract fun nfcTagDao(): NfcTagDao
+    abstract fun nfcTagPropertiesDao(): NfcTagPropertiesDao
 
     companion object {
         @Volatile
@@ -20,7 +21,7 @@ abstract class NfcTagDatabase : RoomDatabase() {
                     context.applicationContext,
                     NfcTagDatabase::class.java,
                     "nfc_tag_database"
-                ).build()
+                ).fallbackToDestructiveMigration().build()
                 INSTANCE = instance
                 instance
             }

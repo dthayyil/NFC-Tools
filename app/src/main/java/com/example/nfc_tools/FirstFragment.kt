@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.nfc_tools.data.NfcTag
 import com.example.nfc_tools.databinding.FragmentFirstBinding
 import com.example.nfc_tools.hce.MyHostApduService
+import androidx.navigation.fragment.findNavController
 import com.example.nfc_tools.ui.NfcTagListAdapter
 import com.example.nfc_tools.ui.NfcTagViewModel
 import com.example.nfc_tools.ui.NfcTagViewModelFactory
@@ -40,9 +41,18 @@ class FirstFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val adapter = NfcTagListAdapter { tag ->
-            showEmulateTagDialog(tag)
-        }
+        val adapter = NfcTagListAdapter(
+            onItemClicked = { tag ->
+                // open details when item tapped
+                val bundle = android.os.Bundle().apply { putString("tagId", tag.tagId) }
+                findNavController().navigate(R.id.action_FirstFragment_to_TagDetailsFragment, bundle)
+            },
+            onDetailsClicked = { tag ->
+                // icon tap opens details page as well
+                val bundle = android.os.Bundle().apply { putString("tagId", tag.tagId) }
+                findNavController().navigate(R.id.action_FirstFragment_to_TagDetailsFragment, bundle)
+            }
+        )
         binding.recyclerview.adapter = adapter
         binding.recyclerview.layoutManager = LinearLayoutManager(context)
 

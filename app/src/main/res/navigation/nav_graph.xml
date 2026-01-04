@@ -10,4 +10,17 @@
         android:name="com.example.nfc_tools.FirstFragment"
         android:label="@string/first_fragment_label"
         tools:layout="@layout/fragment_first"/>
+    <fragment
+        android:id="@+id/TagDetailsFragment"
+        android:name="com.example.nfc_tools.TagDetailsFragment"
+        android:label="Tag Details"
+        tools:layout="@layout/fragment_tag_details">
+        <argument
+            android:name="tagId"
+            app:argType="string" />
+    </fragment>
+
+    <action
+        android:id="@+id/action_FirstFragment_to_TagDetailsFragment"
+        app:destination="@id/TagDetailsFragment" />
 </navigation>
