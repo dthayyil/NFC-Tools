@@ -10,12 +10,11 @@ class MyHostApduService : HostApduService() {
     }
 
     override fun processCommandApdu(commandApdu: ByteArray, extras: Bundle?): ByteArray {
-        // For now, we'll just return the selected tag's ID.
-        // A real implementation would involve more complex APDU handling.
-        return selectedTagId?.toByteArray() ?: ByteArray(0)
+        // Delegate APDU logic to testable helper
+        return ApduHandler.handle(commandApdu, selectedTagId)
     }
 
     override fun onDeactivated(reason: Int) {
-        // This is called when the NFC link is lost or another AID is selected.
+        // NFC link lost or another AID selected.
     }
 }

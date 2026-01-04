@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -16,6 +17,7 @@ import com.example.nfc_tools.hce.MyHostApduService
 import com.example.nfc_tools.ui.NfcTagListAdapter
 import com.example.nfc_tools.ui.NfcTagViewModel
 import com.example.nfc_tools.ui.NfcTagViewModelFactory
+import com.example.nfc_tools.util.TagIdValidator
 import kotlinx.coroutines.launch
 
 class FirstFragment : Fragment() {
@@ -56,6 +58,10 @@ class FirstFragment : Fragment() {
     }
 
     fun showSaveTagDialog(tagId: String) {
+        if (!TagIdValidator.isValid(tagId)) {
+            Toast.makeText(requireContext(), "Invalid tag ID", Toast.LENGTH_SHORT).show()
+            return
+        }
         val builder = AlertDialog.Builder(requireContext())
         builder.setTitle("Save NFC Tag")
         val input = EditText(requireContext())
@@ -88,6 +94,10 @@ class FirstFragment : Fragment() {
             val tagName = nameInput.text.toString()
             val tagId = idInput.text.toString()
             if (tagName.isNotBlank() && tagId.isNotBlank()) {
+                if (!TagIdValidator.isValid(tagId)) {
+                    Toast.makeText(requireContext(), "Invalid tag ID format", Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
                 val newTag = NfcTag(name = tagName, tagId = tagId)
                 nfcTagViewModel.insert(newTag)
             }
