@@ -56,11 +56,20 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         val tag: Tag? = intent.getParcelableExtra(NfcAdapter.EXTRA_TAG)
-        if (tag != null) {
-            val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment_content_main)
-            val firstFragment = navHostFragment?.childFragmentManager?.fragments?.get(0) as? FirstFragment
-            firstFragment?.showSaveTagDialog(tag.id.toHexString())
+        if (tag == null) {
+            // no tag present; ignore or log
+            return
         }
+
+        val tagId = tag.id.toHexString()
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment_content_main)
+        val firstFragment = navHostFragment?.childFragmentManager?.fragments?.get(0) as? FirstFragment
+        if (firstFragment == null) {
+            // fragment not available (app not fully resumed) — ignore gracefully
+            return
+        }
+
+        firstFragment.showSaveTagDialog(tagId)
     }
 
     override fun onSupportNavigateUp(): Boolean {
